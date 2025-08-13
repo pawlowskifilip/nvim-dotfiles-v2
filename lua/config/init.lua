@@ -10,6 +10,11 @@ require("config.which_key_settings")
 require("config.toggle_terminal_settings")
 
 require("nvim-treesitter.configs").setup({
+	modules = {},
+	sync_install = false,
+	ignore_install = {},
+	auto_install = true,
+
 	ensure_installed = {
 		"lua",
 		"javascript",
