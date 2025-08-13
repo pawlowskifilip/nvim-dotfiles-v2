@@ -5,6 +5,6 @@ require("config")
 require("lualine").setup({
 	options = {
 		icons_enabled = true,
-		theme = cat,
+		-- theme = cat,
 	},
 })

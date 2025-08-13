@@ -15,4 +15,4 @@ vim.opt.rtp:prepend(lazypath)
 
 vim.g.mapleader = " "
 
-require("lazy").setup("config/plugin_list", opts)
+require("lazy").setup("config/plugin_list")
