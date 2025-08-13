@@ -30,44 +30,44 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		-- Fuzzy find all the symbols in your current document.
 		--  Symbols are things like variables, functions, types, etc.
-		map("<leader>ds", tele.lsp_document_symbols, "[D]ocument [S]ymbols")
+		map("<leader>ls", tele.lsp_document_symbols, "[L]SP [S]ymbols")
 
 		-- Fuzzy find all the symbols in your current workspace.
 		--  Similar to document symbols, except searches over your entire project.
-		map("<leader>ws", tele.lsp_dynamic_workspace_symbols, "[W]orkspace [S]ymbols")
+		map("<leader>lw", tele.lsp_dynamic_workspace_symbols, "[L]SP [W]orkspace symbols")
 
 		-- Jump to the type of the word under your cursor.
 		--  Useful when you're not sure what type a variable is and you want to see
 		--  the definition of its *type*, not where it was *defined*.
-		map("<leader>gt", tele.lsp_type_definitions, "[G]oto [T]ype")
+		map("<leader>lt", tele.lsp_type_definitions, "[L]SP [T]ype definition")
 
 		-- Find references for the word under your cursor.
-		map("<leader>gr", tele.lsp_references, "[G]oto [R]eferences")
+		map("gr", tele.lsp_references, "[G]oto [R]eferences")
 
 		-- Jump to the implementation of the word under your cursor.
 		--  Useful when your language has ways of declaring types without an actual implementation.
-		map("<leader>gI", tele.lsp_implementations, "[G]oto [I]mplementation")
+		map("<leader>li", tele.lsp_implementations, "[L]SP [I]mplementations")
 
 		-- Shows documentation, type information, and other details for the symbol under the cursor
 		map("K", vim.lsp.buf.hover, "hover")
 
 		-- Displays the active function or method’s signature, including parameter names and types,
 		-- while the cursor is inside the function call. Useful for knowing which arguments to provide.
-		map("<leader>k", vim.lsp.buf.signature_help, "sig help")
+		map("<leader>lh", vim.lsp.buf.signature_help, "[L]SP Signature help")
 
 		-- Rename the variable under your cursor.
 		--  Most Language Servers support renaming across files, etc.
-		map("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
+		map("<leader>lr", vim.lsp.buf.rename, "[L]SP [R]ename")
 
 		-- Execute a code action, usually your cursor needs to be on top of an error
 		-- or a suggestion from your LSP for this to activate.
-		map("<leader>ca", vim.lsp.buf.code_action, "code action")
+		map("<leader>la", vim.lsp.buf.code_action, "[L]SP Code [A]ction")
 
 		-- WARN: This is not Goto Definition, this is Goto Declaration.
 		--  For example, in C this would take you to the header.
 		map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
-		map("<leader>E", vim.diagnostic.open_float, "diagnostic")
+		map("<leader>ld", vim.diagnostic.open_float, "[L]SP [D]iagnostics")
 		-- map("<leader>wf", vim.lsp.buf.format, "format")
 
 		vim.keymap.set("v", "<leader>ca", vim.lsp.buf.code_action, { buffer = ev.buf, desc = "Lsp: code_action" })
