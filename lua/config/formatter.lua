@@ -1,8 +1,8 @@
 local conform = require("conform")
 
-vim.keymap.set("n", "<leader>f", function()
-	conform.format({ async = true, lsp_format = "fallback" })
-end, { desc = "[F]ormat buffer" })
+-- vim.keymap.set("n", "<leader>f", function()
+-- 	conform.format({ async = true, lsp_format = "fallback" })
+-- end, { desc = "[F]ormat buffer" })
 
 conform.setup({
 	notify_on_error = false,

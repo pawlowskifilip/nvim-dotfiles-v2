@@ -1,5 +1,7 @@
+-- Set space as a leader
 vim.g.mapleader = " "
 
+-- '-' open directory using Oil plugin
 vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
 -- ZZ remaps
@@ -15,6 +17,7 @@ vim.keymap.set("x", "<leader>p", [["_dP]])
 --  See `:help hlsearch`
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
+-- Telescope keymaps
 local tele_built = require("telescope.builtin")
 vim.keymap.set("n", "<leader>sk", tele_built.keymaps, { desc = "[S]earch [K]eymaps" })
 vim.keymap.set("n", "<leader>sf", tele_built.find_files, { desc = "[S]earch [F]iles" })
@@ -29,8 +32,9 @@ vim.keymap.set("n", "<leader>sch", tele_built.command_history, { desc = "[S]earc
 vim.keymap.set("n", "<leader>sw", tele_built.grep_string, { desc = "[S]earch current [W]ord" })
 vim.keymap.set("n", "<leader>gs", tele_built.git_status, { desc = "[G]it [S]tatus" })
 vim.keymap.set("n", "<leader>ss", tele_built.builtin, { desc = "[T]elescope" })
-vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<cr>", { desc = "[L]azy [G]it" })
+vim.keymap.set("n", "<leader>go", "<cmd>LazyGit<cr>", { desc = "[G]it [O]pen" })
 
+-- Search word in current buffer
 vim.keymap.set("n", "<leader>/", function()
 	tele_built.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown({
 		winblend = 10,
@@ -38,6 +42,7 @@ vim.keymap.set("n", "<leader>/", function()
 	}))
 end, { desc = "[/] Fuzzily search in current buffer" })
 
+-- Search word in open files
 vim.keymap.set("n", "<leader>s/", function()
 	tele_built.live_grep({
 		grep_open_files = true,
@@ -45,17 +50,25 @@ vim.keymap.set("n", "<leader>s/", function()
 	})
 end, { desc = "[S]earch [/] in Open Files" })
 
+-- Search through neovim config files
 vim.keymap.set("n", "<leader>sn", function()
 	tele_built.find_files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "[S]earch [N]eovim files" })
 
-vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
-vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Go to prev [D]iagnostic message" })
-vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next [D]iagnostic message" })
+-- Open and close quickfix
+vim.keymap.set("n", "<leader>q", function()
+	for _, win in ipairs(vim.fn.getwininfo()) do
+		if win.quickfix == 1 then
+			vim.cmd("cclose")
+			return
+		end
+	end
+	vim.diagnostic.setqflist()
+end, { desc = "Toggle [Q]uickfix list" })
 
 --  Moving around quickfix
-vim.keymap.set("n", "<M-j>", "<cmd>cnext<CR>")
-vim.keymap.set("n", "<M-k>", "<cmd>cprev<CR>")
+vim.keymap.set("n", "<M-j>", "<cmd>cnext<CR>zz")
+vim.keymap.set("n", "<M-k>", "<cmd>cprev<CR>zz", { desc = "Forward qfixitem" })
 
 -- Keybinds to make split navigation easier.
 vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
